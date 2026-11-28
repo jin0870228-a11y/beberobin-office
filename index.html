@@ -224,6 +224,12 @@
   .cal-date .w{display:block;font-size:9.5px;font-weight:700;color:#A08A76;margin-top:1px}
   .cal-date.urgent{background:var(--urgent-soft);border-color:#F2D6C8}
   .cal-date.urgent .d{color:var(--urgent)}
+  .cal-date.past{background:#F6F2EA;border-color:#EDE5D8}
+  .cal-date.past .d{color:#AA9A8A}
+  .cal-date.past .w{color:#B6A695}
+  .cal-item.past .cal-t{color:#8A7461}
+  .cal-item.past .cal-s{color:#AB9A89}
+  .cal-sep{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line-2);font-size:10.5px;font-weight:800;color:#B3A090;letter-spacing:-0.02em}
   .cal-body{flex:1;min-width:0;padding-top:2px}
   .cal-t{font-size:13px;font-weight:800;color:#33251A;letter-spacing:-0.03em;line-height:1.4}
   .cal-s{font-size:11.5px;color:#8A7461;margin-top:2px;line-height:1.5}
@@ -339,7 +345,7 @@
       <div class="chips">
         <span class="chip">🕊️ 햇살 상주 중</span>
         <span class="chip"><span class="g">●</span> 8개 파트 가동</span>
-        <span class="chip">⏳ 공구 마감 D-1</span>
+        <span class="chip" id="chipShop">⏳ 공구 마감 D-1</span>
       </div>
     </div>
 
@@ -376,7 +382,7 @@
 
     <div class="card">
       <span class="eyebrow">🌿 햇살 한마디</span>
-      <p class="lede">도서 6권 세트 공구가 <b style="color:#B4552F">내일(11/29) 마감</b>이에요. 오늘 스토리 한 장만 올려도 마감 분위기가 달라집니다. 문구 필요하면 말씀만 주세요.</p>
+      <p class="lede" id="tipShop">도서 6권 세트 공구가 <b style="color:#B4552F">내일(11/29) 마감</b>이에요. 오늘 스토리 한 장만 올려도 마감 분위기가 달라집니다. 문구 필요하면 말씀만 주세요.</p>
     </div>
   </section>
 
@@ -416,7 +422,7 @@
         <span class="routine-t">공구 마감 리마인드</span>
         <span class="pill wait">대기 중</span>
       </div>
-      <p class="routine-d">도서 6권 세트 공구 <b>11/29(일) 마감</b>. 마감 전날·당일 아침에 한 번 더 알려드릴까요?</p>
+      <p class="routine-d" id="routineShop">도서 6권 세트 공구 <b>11/29(일) 마감</b>. 마감 전날·당일 아침에 한 번 더 알려드릴까요?</p>
     </div>
 
     <div class="routine waiting">
@@ -445,15 +451,15 @@
   <!-- ══════════ 진행현황 ══════════ -->
   <section class="panel" id="p-progress" role="tabpanel" aria-labelledby="tab-progress">
     <div class="card">
-      <span class="eyebrow">📊 진행현황 · 2026.11.28 기준</span>
+      <span class="eyebrow" id="eyebrowProgress">📊 진행현황 · 2026.11.28 기준</span>
       <h2>지금 어디까지<br>왔는지 한눈에</h2>
       <p class="lede">파트별 진행률과 가장 가까운 마감을 정리했어요.</p>
     </div>
 
     <div class="prog">
       <div class="prog-card">
-        <div class="prog-top"><span class="prog-title">🛍️ 도서 6권 세트 공구</span><span class="prog-val urgent">D-1</span></div>
-        <p class="prog-sub">11/29(일) 마감 · 카드 6장 · 본문 · 블로그 글 준비 완료</p>
+        <div class="prog-top"><span class="prog-title">🛍️ 도서 6권 세트 공구</span><span class="prog-val urgent" id="progShopVal">D-1</span></div>
+        <p class="prog-sub" id="progShopSub">11/29(일) 마감 · 카드 6장 · 본문 · 블로그 글 준비 완료</p>
         <div class="bar"><i class="warm" data-w="92"></i></div>
       </div>
     </div>
@@ -494,84 +500,14 @@
   <!-- ══════════ 캘린더 ══════════ -->
   <section class="panel" id="p-calendar" role="tabpanel" aria-labelledby="tab-calendar">
     <div class="card">
-      <span class="eyebrow">🗓️ 캘린더 · 2026.11.28 기준</span>
+      <span class="eyebrow" id="eyebrowCalendar">🗓️ 캘린더 · 2026.11.28 기준</span>
       <h2>행사 · 여행 · 생일<br>한곳에 모아두기</h2>
       <p class="lede">마감·근무·생일처럼 날짜가 정해진 일을 모아둡니다. 빠진 일정은 말씀해 주시면 바로 넣어둘게요.</p>
     </div>
 
     <div class="card">
       <span class="eyebrow">⏳ 가까운 일정</span>
-      <div class="cal-item">
-        <div class="cal-date urgent"><span class="d">11.29</span><span class="w">일 · D-1</span></div>
-        <div class="cal-body">
-          <div class="cal-t">🛍️ 도서 6권 세트 공구 마감</div>
-          <div class="cal-s">카드 6장 · 본문 · 블로그 글 준비 완료</div>
-        </div>
-      </div>
-      <div class="cal-item">
-        <div class="cal-date"><span class="d">11.30</span><span class="w">월 · D-2</span></div>
-        <div class="cal-body">
-          <div class="cal-t">👦🏻 전교 부회장 선거 운동 시작</div>
-          <div class="cal-s">11/30~12/1 이틀 · ☕ 알바 12:00~13:00</div>
-        </div>
-      </div>
-      <div class="cal-item">
-        <div class="cal-date"><span class="d">12.01</span><span class="w">화 · D-3</span></div>
-        <div class="cal-body">
-          <div class="cal-t">👦🏻 선거 운동 둘째 날</div>
-          <div class="cal-s">다음 날 12/2가 선거날</div>
-        </div>
-      </div>
-      <div class="cal-item">
-        <div class="cal-date urgent"><span class="d">12.02</span><span class="w">수 · D-4</span></div>
-        <div class="cal-body">
-          <div class="cal-t">👦🏻 선거 연설문 발표 &amp; 선거날</div>
-          <div class="cal-s">☕ 알바 07:00~14:00 · 🎉 자연누리 행사 19:00</div>
-          <div class="cal-s">행사 장소 · 삼성역 그라운드비</div>
-        </div>
-      </div>
-      <div class="cal-item">
-        <div class="cal-date"><span class="d">12.03</span><span class="w">목 · D-5</span></div>
-        <div class="cal-body">
-          <div class="cal-t">☕ 알바 07:00 ~ 09:30</div>
-          <div class="cal-s">짧게 끝나는 날 · 오전만 근무</div>
-        </div>
-      </div>
-      <div class="cal-item">
-        <div class="cal-date"><span class="d">12.04</span><span class="w">금 · D-6</span></div>
-        <div class="cal-body">
-          <div class="cal-t">☕ 알바 07:00 ~ 14:00</div>
-          <div class="cal-s">매주 수·금 정기 근무</div>
-        </div>
-      </div>
-      <div class="cal-item">
-        <div class="cal-date"><span class="d">12.07</span><span class="w">월 · D-9</span></div>
-        <div class="cal-body">
-          <div class="cal-t">✈️ 안토 여행 1일차</div>
-          <div class="cal-s">12/7~12/8 1박 2일 · 🛍️ 스토 가방 공구 예정</div>
-        </div>
-      </div>
-      <div class="cal-item">
-        <div class="cal-date"><span class="d">12.08</span><span class="w">화 · D-10</span></div>
-        <div class="cal-body">
-          <div class="cal-t">✈️ 안토 여행 둘째 날</div>
-          <div class="cal-s">여행 마무리 · 귀가</div>
-        </div>
-      </div>
-      <div class="cal-item">
-        <div class="cal-date"><span class="d">02.28</span><span class="w">일 · D-92</span></div>
-        <div class="cal-body">
-          <div class="cal-t">🎂 베리영 생일</div>
-          <div class="cal-s">미리 알림 원하시면 등록해 둘게요</div>
-        </div>
-      </div>
-      <div class="cal-item">
-        <div class="cal-date"><span class="d">08.02</span><span class="w">월 · D-247</span></div>
-        <div class="cal-body">
-          <div class="cal-t">🎂 👦🏻 생일</div>
-          <div class="cal-s">기록해 둔 날짜 기준이에요</div>
-        </div>
-      </div>
+      <div id="calList"></div>
     </div>
 
     <div class="card">
@@ -609,7 +545,7 @@
     <p class="foot">메모는 이 기기의 이 화면에만 저장돼요.<br>앱을 새로 열면 사라질 수 있으니 중요한 건 햇살에게 말해 주세요.</p>
   </section>
 
-  <p class="foot"><b>햇살 본부</b> · 2026.11.28 기준 자료<br>수치는 마지막으로 확인한 시점 기준이에요</p>
+  <p class="foot" id="footNote"><b>햇살 본부</b> · 2026.11.28 기준 자료<br>수치는 마지막으로 확인한 시점 기준이에요</p>
 </div>
 
 <div class="backdrop" id="backdrop"></div>
@@ -666,7 +602,7 @@
         ['상주','햇살 <small>베리영 전용 개인 비서</small>'],
         ['가동 루틴','☀️ 아침 브리핑 · 매일 06:13'],
         ['파트','8개 운영 중 <small>인스타 · 블로그 · 공구 · 알바 · 병원 · 👦🏻 · 캘린더 · 자격증·수업</small>'],
-        ['오늘 처리','아침 브리핑 발송 완료 <small>11/28(토) 06:13</small>']
+        ['브리핑','아침 브리핑 자동 발송 <small>매일 06:13</small>']
       ],
       note:'여기 있는 숫자와 일정은 모두 실제 대화·기록에서 확인한 내용만 담았어요. 확인이 필요한 부분은 그렇다고 표시했습니다.'
     },
@@ -789,6 +725,207 @@
     urgent:'<span class="pill" style="background:#FBEAE2;color:#B4552F;border:1px solid #F2D6C8">',
     wait:'<span class="pill wait">'
   };
+
+  /* ── 오늘 날짜 · D-Day 자동 계산 (Asia/Seoul) ── */
+  var WD = ['일','월','화','수','목','금','토'];
+  var DAYMS = 86400000;
+  function pad2(n){ return ('0' + n).slice(-2); }
+
+  var TODAY = (function(){
+    var now = new Date(), y, m, d;
+    try{
+      new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'})
+        .formatToParts(now).forEach(function(part){
+          if(part.type === 'year') y = +part.value;
+          else if(part.type === 'month') m = +part.value;
+          else if(part.type === 'day') d = +part.value;
+        });
+    }catch(e){ y = now.getFullYear(); m = now.getMonth() + 1; d = now.getDate(); }
+    if(!y || !m || !d){ y = now.getFullYear(); m = now.getMonth() + 1; d = now.getDate(); }
+    return Date.UTC(y, m - 1, d);
+  })();
+  var THIS_YEAR = new Date(TODAY).getUTCFullYear();
+
+  function stamp(y, mo, d){ return Date.UTC(y, mo - 1, d); }
+  function todayText(){
+    var t = new Date(TODAY);
+    return t.getUTCFullYear() + '.' + pad2(t.getUTCMonth() + 1) + '.' + pad2(t.getUTCDate());
+  }
+  function mdDot(ts){ var t = new Date(ts); return pad2(t.getUTCMonth() + 1) + '.' + pad2(t.getUTCDate()); }
+  function mdLabel(ts){
+    var t = new Date(ts);
+    return (t.getUTCMonth() + 1) + '/' + t.getUTCDate() + '(' + WD[t.getUTCDay()] + ')';
+  }
+  function wdOf(ts){ return WD[new Date(ts).getUTCDay()]; }
+  function daysTo(ts){ return Math.round((ts - TODAY) / DAYMS); }
+  function ddayText(n){
+    if(n > 0) return 'D-' + n;
+    if(n === 0) return 'D-Day';
+    return '완료';
+  }
+
+  /* 일정 목록 — 날짜만 두고 D-Day는 접속한 날 기준으로 계산한다 */
+  var EVENTS = [
+    {md:[11,29], short:'공구 마감', key:'shop', t:'🛍️ 도서 6권 세트 공구 마감', s:'카드 6장 · 본문 · 블로그 글 준비 완료'},
+    {md:[11,30], short:'선거 운동 시작', t:'👦🏻 전교 부회장 선거 운동 시작', s:'11/30~12/1 이틀 · ☕ 알바 12:00~13:00'},
+    {md:[12,1],  short:'선거 운동', t:'👦🏻 선거 운동 둘째 날', s:'다음 날 12/2가 선거날'},
+    {md:[12,2],  short:'선거날', t:'👦🏻 선거 연설문 발표 & 선거날', s:'☕ 알바 07:00~14:00 · 🎉 자연누리 행사 19:00', s2:'행사 장소 · 삼성역 그라운드비'},
+    {md:[12,3],  short:'알바', t:'☕ 알바 07:00 ~ 09:30', s:'짧게 끝나는 날 · 오전만 근무'},
+    {md:[12,4],  short:'알바', t:'☕ 알바 07:00 ~ 14:00', s:'매주 수·금 정기 근무'},
+    {md:[12,7],  short:'안토 여행', t:'✈️ 안토 여행 1일차', s:'12/7~12/8 1박 2일 · 🛍️ 스토 가방 공구 예정'},
+    {md:[12,8],  short:'안토 여행', t:'✈️ 안토 여행 둘째 날', s:'여행 마무리 · 귀가'},
+    {md:[2,28],  short:'베리영 생일', birthday:true, t:'🎂 베리영 생일', s:'미리 알림 원하시면 등록해 둘게요'},
+    {md:[8,2],   short:'👦🏻 생일', birthday:true, t:'🎂 👦🏻 생일', s:'기록해 둔 날짜 기준이에요'}
+  ];
+
+  function eventStamp(ev){
+    var ts = stamp(THIS_YEAR, ev.md[0], ev.md[1]);
+    if(ev.birthday && ts < TODAY){ ts = stamp(THIS_YEAR + 1, ev.md[0], ev.md[1]); }
+    return ts;
+  }
+  EVENTS.forEach(function(ev){
+    ev.ts = eventStamp(ev);
+    ev.n = daysTo(ev.ts);
+  });
+
+  function nearestUpcoming(){
+    var up = EVENTS.filter(function(ev){ return ev.n >= 0; });
+    if(!up.length) return null;
+    return up.reduce(function(a, b){ return b.n < a.n ? b : a; });
+  }
+
+  function renderCalendar(){
+    var box = document.getElementById('calList');
+    if(!box) return;
+    var near = nearestUpcoming();
+    var upcoming = EVENTS.filter(function(ev){ return ev.n >= 0; });
+    var past = EVENTS.filter(function(ev){ return ev.n < 0; });
+
+    function itemHTML(ev){
+      var isPast = ev.n < 0;
+      var isUrgent = (!isPast && near && ev === near);
+      return '<div class="cal-item' + (isPast ? ' past' : '') + '">' +
+        '<div class="cal-date' + (isPast ? ' past' : (isUrgent ? ' urgent' : '')) + '">' +
+          '<span class="d">' + mdDot(ev.ts) + '</span>' +
+          '<span class="w">' + wdOf(ev.ts) + ' · ' + ddayText(ev.n) + '</span>' +
+        '</div>' +
+        '<div class="cal-body">' +
+          '<div class="cal-t">' + ev.t + '</div>' +
+          '<div class="cal-s">' + ev.s + '</div>' +
+          (ev.s2 ? '<div class="cal-s">' + ev.s2 + '</div>' : '') +
+        '</div>' +
+      '</div>';
+    }
+
+    var html = upcoming.map(itemHTML).join('');
+    if(past.length){
+      html += '<div class="cal-sep">지난 일정</div>' + past.map(itemHTML).join('');
+    }
+    box.innerHTML = html;
+  }
+
+  function calRows(){
+    var rows = EVENTS.map(function(ev){
+      return [mdLabel(ev.ts), ev.t + ' <small>' + ddayText(ev.n) + '</small>'];
+    });
+    rows.push(['여행 기록','칭다오 · 도쿄 · 괌 · 치앙마이 · 나트랑 · 발리 · 오키나와 · 후쿠오카 · 나고야']);
+    rows.push(['등록 대기','연말 일정 · 가족 행사']);
+    return rows;
+  }
+
+  function calStatus(){
+    var near = nearestUpcoming();
+    if(!near) return {text:'다가오는 일정 없음', tone:'wait'};
+    return {text:'가장 가까운 일 · ' + mdLabel(near.ts) + ' ' + near.short, tone:'ok'};
+  }
+
+  function shopEvent(){ return EVENTS[0]; }
+
+  function shopStatusText(n, label){
+    if(n > 0) return {text:'마감 ' + ddayText(n) + ' · ' + label, tone:(n <= 2 ? 'urgent' : 'ok')};
+    if(n === 0) return {text:'오늘 마감 · ' + label, tone:'urgent'};
+    return {text:'마감 완료 · ' + label, tone:'wait'};
+  }
+
+  function shopTipText(n, label){
+    if(n > 1) return '도서 6권 세트 공구가 <b style="color:#B4552F">' + label + ' 마감(' + ddayText(n) + ')</b>이에요. 오늘 스토리 한 장만 올려도 마감 분위기가 달라집니다. 문구 필요하면 말씀만 주세요.';
+    if(n === 1) return '도서 6권 세트 공구가 <b style="color:#B4552F">내일(' + label + ') 마감</b>이에요. 오늘 스토리 한 장만 올려도 마감 분위기가 달라집니다. 문구 필요하면 말씀만 주세요.';
+    if(n === 0) return '도서 6권 세트 공구가 <b style="color:#B4552F">오늘(' + label + ') 마감</b>이에요. 마지막 스토리 한 장이 남았어요. 문구 필요하면 말씀만 주세요.';
+    return '도서 6권 세트 공구는 마감을 마쳤어요. 다음은 <b style="color:#B4552F">스토 가방 공구</b> 준비예요. 카드·문구 필요하면 말씀만 주세요.';
+  }
+
+  function shopRoutineText(n, label){
+    if(n > 1) return '도서 6권 세트 공구 <b>' + label + ' 마감 · ' + ddayText(n) + '</b>. 마감 전날·당일 아침에 한 번 더 알려드릴까요?';
+    if(n === 1) return '도서 6권 세트 공구 <b>내일(' + label + ') 마감</b>. 마감 당일 아침에 한 번 더 알려드릴까요?';
+    if(n === 0) return '도서 6권 세트 공구가 <b>오늘(' + label + ') 마감</b>이에요. 아침에 한 번 더 알려드릴까요?';
+    return '도서 6권 세트 공구는 <b>마감 완료</b>. 다음 공구 마감도 미리 챙겨드릴까요?';
+  }
+
+  function shopNoteText(n, label, nextLabel){
+    if(n > 1) return '마감까지 ' + n + '일 남았어요. 스토리·리마인드 문구가 필요하면 말씀만 주세요. 다음 공구 카드·문구도 바로 준비합니다.';
+    if(n === 1) return '내일이 마감이에요. 스토리·리마인드 문구가 필요하면 말씀만 주세요.';
+    if(n === 0) return '오늘 마감하는 날이에요. 마지막 스토리 문구 필요하면 바로 만들어 드릴게요.';
+    return '마감이 끝났어요. 다음은 스토 가방 공구(' + nextLabel + ') 준비입니다. 카드·문구 필요하면 말씀만 주세요.';
+  }
+
+  function findRow(rows, key){
+    for(var i = 0; i < rows.length; i++){ if(rows[i][0] === key) return i; }
+    return -1;
+  }
+
+  function applyToday(){
+    var shop = shopEvent();
+    var n = shop.n;
+    var label = mdLabel(shop.ts);
+    var today = todayText();
+
+    var ep = document.getElementById('eyebrowProgress');
+    if(ep) ep.textContent = '📊 진행현황 · ' + today + ' 기준';
+    var ec = document.getElementById('eyebrowCalendar');
+    if(ec) ec.textContent = '🗓️ 캘린더 · ' + today + ' 기준';
+    var ft = document.getElementById('footNote');
+    if(ft) ft.innerHTML = '<b>햇살 본부</b> · ' + today + ' 기준 자료<br>수치는 마지막으로 확인한 시점 기준이에요';
+
+    var chip = document.getElementById('chipShop');
+    if(chip) chip.textContent = (n < 0 ? '✅ 공구 마감 완료' : '⏳ 공구 마감 ' + ddayText(n));
+
+    var pv = document.getElementById('progShopVal');
+    if(pv){
+      pv.textContent = ddayText(n);
+      pv.className = 'prog-val' + (n >= 0 && n <= 1 ? ' urgent' : '');
+    }
+    var ps = document.getElementById('progShopSub');
+    if(ps) ps.textContent = label + (n < 0 ? ' 마감 완료' : ' 마감') + ' · 카드 6장 · 본문 · 블로그 글 준비 완료';
+
+    var tip = document.getElementById('tipShop');
+    if(tip) tip.innerHTML = shopTipText(n, label);
+
+    var rn = document.getElementById('routineShop');
+    if(rn) rn.innerHTML = shopRoutineText(n, label);
+
+    renderCalendar();
+
+    /* 시트(팝업) 데이터도 같은 기준으로 갱신 */
+    PARTS.cal.rows = calRows();
+    PARTS.cal.status = calStatus();
+
+    PARTS.shop.status = shopStatusText(n, label);
+    PARTS.shop.note = shopNoteText(n, label, mdLabel(EVENTS[6].ts));
+
+    var rows = PARTS.shop.rows;
+    var iPeriod = findRow(rows, '기간');
+    if(iPeriod > -1) rows[iPeriod][1] = '~ ' + label + (n < 0 ? ' 마감 완료' : ' 마감');
+    var iState = findRow(rows, '진행 중');
+    if(iState > -1) rows[iState][0] = (n < 0 ? '지난 공구' : '진행 중');
+    var iNext = findRow(rows, '다음 공구');
+    var next = EVENTS[6];
+    if(iNext > -1){
+      rows[iNext][1] = '스토 가방 <small>' + mdLabel(next.ts) +
+        (next.n >= 0 ? ' · ' + ddayText(next.n) : ' 마감') + ' 예정 · 카드·문구 미리 준비 가능</small>';
+    }
+  }
+
+  applyToday();
 
   /* ── sheet ──────────────────────────── */
   var sheet = document.getElementById('sheet');
