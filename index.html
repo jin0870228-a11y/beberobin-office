@@ -124,29 +124,29 @@
     appearance:none;border:1px solid #E9DAC6;
     background:rgba(255,253,247,.95);
     color:var(--brown);
-    font-family:inherit;font-size:clamp(8.4px, 2.4vw, 10.2px);font-weight:800;letter-spacing:-0.045em;
-    padding:0.45em 0.8em;border-radius:999px;white-space:nowrap;cursor:pointer;
-    display:inline-flex;align-items:center;gap:0.3em;line-height:1.25;
+    font-family:inherit;font-size:clamp(9px, 2.5vw, 10.2px);font-weight:800;letter-spacing:-0.045em;
+    padding:3px 7px;border-radius:999px;white-space:nowrap;cursor:pointer;
+    display:inline-flex;align-items:center;gap:0.28em;line-height:1.2;
     box-shadow:0 3px 8px rgba(84,53,32,.22);
     transition:transform .16s ease, box-shadow .16s ease, background .16s ease;
     -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
   }
-  .badge .b-dot{width:5px;height:5px;border-radius:50%;flex:0 0 auto}
+  .badge .b-dot{width:4px;height:4px;border-radius:50%;flex:0 0 auto}
   .badge:active{transform:translate(-50%,-50%) scale(.93);box-shadow:0 1px 4px rgba(84,53,32,.25)}
   .badge.deco{background:rgba(255,250,242,.9);color:#7A5B44;border-color:#E7D6BF;font-weight:800}
   .map-tip{margin:10px 4px 2px;text-align:center;font-size:11px;color:var(--muted);line-height:1.5}
   .map-tip b{color:var(--brown)}
 
   /* badge positions — 8파트 + 본부 */
-  .badge[data-part="kid"]{--x:28%;--y:34%}
-  .badge[data-part="cal"]{--x:75%;--y:37%}
-  .badge[data-part="blog"]{--x:15%;--y:50%}
-  .badge[data-part="hq"]{--x:47%;--y:54%}
-  .badge[data-part="hosp"]{--x:82%;--y:56%}
-  .badge[data-part="ins"]{--x:30%;--y:66%}
-  .badge[data-part="shop"]{--x:61%;--y:68%}
-  .badge[data-part="cert"]{--x:77%;--y:79%}
-  .badge[data-part="cafe"]{--x:48%;--y:84%}
+  .badge[data-part="kid"]{--x:39.5%;--y:33%}    /* 상단 크레덴자 앞 바닥 */
+  .badge[data-part="cal"]{--x:73%;--y:33%}      /* 회의실 빈 테이블 */
+  .badge[data-part="hq"]{--x:46.5%;--y:52%}     /* 중앙 왕관 책상 앞면 */
+  .badge[data-part="blog"]{--x:11%;--y:55.5%}   /* 왼쪽 창가 서랍장 */
+  .badge[data-part="hosp"]{--x:84%;--y:51%}     /* 라운지 소파 위 */
+  .badge[data-part="ins"]{--x:24%;--y:71%}      /* 왼쪽 아래 바닥 */
+  .badge[data-part="cafe"]{--x:48%;--y:71.5%}   /* 중앙 아래 바닥 */
+  .badge[data-part="shop"]{--x:64.5%;--y:74.5%} /* 아래쪽 테이블 앞 */
+  .badge[data-part="cert"]{--x:84%;--y:70%}     /* 오른쪽 아래 바닥 */
 
   /* ── part shortcut grid ───────────────── */
   .part-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
@@ -301,7 +301,7 @@
   .foot b{color:#9C8776}
 
   @media (max-width:350px){
-    .badge{font-size:8px;padding:0.4em 0.66em;gap:0.25em}
+    .badge{font-size:8px;padding:3px 6px;gap:0.24em}
     .part-chip .pc-l{font-size:9px}
     .kv .k{flex:0 0 78px}
   }
